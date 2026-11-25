@@ -4,7 +4,7 @@
    2) spot(3D 사무실의 물건): desk 책상 · shelf 책장 · table 상담 탁자 · board 칠판 · counter 안내 데스크 · kiosk 세움 화면(새 도구 기본)
    3) pic: img/ 안의 굿균 그림 이름(없으면 hello). tags: work 매일 업무 · rule 지침·수급 · new 처음 · part 참여자
    4) navLabel: 3D 화면 아래 번호 단추에 쓸 짧은 이름(없으면 short의 첫 낱말)
-   5) 사무실 자리는 들어온 순서대로 자동 배치(최대 9개). 순서를 바꾸면 자리도 바뀜. */
+   5) 사무실 자리는 들어온 순서대로 자동 배치(최대 10개). 순서를 바꾸면 자리도 바뀜. */
 window.JAHWAL_TOOLS = [
   {
     id: 'tools', title: '지역자활센터 업무 도구', short: '업무 도구', sub: '실무자 도구 모음', who: '실무자',
@@ -73,5 +73,13 @@ window.JAHWAL_TOOLS = [
     note: '설치·로그인 없이 브라우저에서 바로. 넣은 파일은 어디에도 보내지 않아요. 처음 공개라 여러분의 사용 사례로 계속 고쳐 가요.',
     links: [{ label: '열어 보기', url: 'https://jahwalktg.github.io/jahwal-wizard/' }],
     tags: ['work'], color: '#B45309', pic: 'tools', spot: 'kiosk', navLabel: '문서변신'
+  },
+  {
+    id: 'photo', title: '사진 손질방', short: '사진 손질방', sub: '누끼따기부터 증명사진까지 한자리에서', who: '홍보 · 상품 · 증빙 사진 · 서류',
+    desc: '사람·물건만 남기고 배경을 지우는 누끼따기, 종이에 찍은 도장·서명을 투명하게, 상품 사진 흰 배경, 증명사진 규격·배열, 사진 용량 한꺼번에 줄이기, 비스듬한 영수증 반듯하게, 밝기 보정, 전후 비교, 로고 표시, 크기별 맞춤 자르기. 끝난 사진은 다른 손질로 바로 이어져요.',
+    feats: ['누끼따기', '도장·서명 투명하게', '상품 사진', '증명사진', '용량 줄이기', '영수증 펴기·PDF', '밝기·색 보정', '전후 비교', '로고 표시', '크기별 자르기'],
+    note: '설치·로그인 없이 브라우저에서 바로. 사진은 어디에도 보내지 않아요. 누끼는 처음 한 번 엔진(26~99MB)을 받아요.',
+    links: [{ label: '열어 보기', url: 'https://jahwalktg.github.io/jahwal-photo/' }],
+    tags: ['work'], color: '#0F6B66', pic: 'hello', spot: 'board', navLabel: '사진'
   }
 ];

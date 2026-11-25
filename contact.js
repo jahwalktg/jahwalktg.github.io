@@ -20,6 +20,7 @@
     'jahwal-motion': '7번 즉석 모션그래픽',
     'jahwal-office': '8번 뚝딱 한엑피 공방',
     'jahwal-wizard': '9번 문서 변신 마법사',
+    'jahwal-photo': '10번 사진 손질방',
     'welfare': '사회복지 도구 모음',
     'welfare-tools': '사회복지사 업무 도구',
     'welfare-search': '사회복지 지침 찾기',
