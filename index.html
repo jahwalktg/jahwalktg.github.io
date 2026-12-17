@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>자활 도구 모음</title>
-<meta name="description" content="지역자활센터 실무자·신입·참여자를 위한 무료 도구 10가지 — 업무 도구, 자활 지침 찾기, 국기초 가늠표, 어서와 자활은 처음이지, 자활 참여자 길잡이, 복지제도 찾기, 즉석 모션그래픽, 뚝딱 한엑피 공방, 문서 변신 마법사, 사진 손질방.">
+<meta name="description" content="지역자활센터 실무자·신입·참여자를 위한 무료 도구 11가지 — 업무 도구, 자활 지침 찾기, 국기초 가늠표, 어서와 자활은 처음이지, 자활 참여자 길잡이, 복지제도 찾기, 즉석 모션그래픽, 뚝딱 한엑피 공방, 문서 변신 마법사, 사진 손질방·폰 사진 바로 받기, 양식 그대로 작성·서명 받기.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="자활 도구 모음">
-<meta property="og:description" content="실무자·신입·참여자를 위한 자활 도구 10가지를 한 곳에. 누르면 바로 열려요.">
+<meta property="og:description" content="실무자·신입·참여자를 위한 자활 도구 11가지를 한 곳에. 누르면 바로 열려요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://jahwalktg.github.io/">
 <meta property="og:site_name" content="자활 도구 모음">
@@ -261,7 +261,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--amber-b
 (function(){
   var $=function(s){return document.querySelector(s);};
   /* 카드 그리기 — 목록은 tools.js */
-  var T=window.JAHWAL_TOOLS||[],K=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'];
+  var T=window.JAHWAL_TOOLS||[],K=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   document.querySelectorAll('.cnt').forEach(function(e){e.textContent=K[T.length]||T.length;});
   $('#grid').innerHTML=T.map(function(t,i){
