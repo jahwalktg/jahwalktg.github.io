@@ -23,6 +23,7 @@
     'jahwal-photo': '10번 사진 손질방',
     'phonephotopc': '폰 사진 바로 받기',
     'asis': '양식 그대로 작성·서명 받기',
+    'asis-acc': '회계 양식 그대로',
     'welfare': '사회복지 도구 모음',
     'welfare-tools': '사회복지사 업무 도구',
     'welfare-search': '사회복지 지침 찾기',
