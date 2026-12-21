@@ -24,8 +24,8 @@
     { p: [-5.2, 5.6], f: [0.35, 1] },
     { p: [0.6, 6.4], f: [0, 1] },
     { p: [10.0, -5.6], f: [-1, 0.55] },
-    { p: [-10.6, -2.9], f: [1, 0.45] },
-    { p: [9.9, 3.9], f: [-0.2, 1] }
+    { p: [-8.4, 7.6], f: [0.6, 1] },
+    { p: [3.5, -7.5], f: [-0.5, 1] }
   ];
   T = T.slice(0, SLOTS.length);
   var HUB = [0, 0.9];   /* 굿균이 자리 사이를 오갈 때 거치는 사무실 가운데 */
@@ -341,10 +341,11 @@
   }
 
   /* 이름표·아래 번호 단추 — 목록에서 만듦 */
+  var titleEl = document.querySelector('.s-title');
   var tagBox = document.getElementById('tags'), tags = [], nav = document.getElementById('snav');
   ST.forEach(function (s, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tag3';
-    b.innerHTML = '<i style="background:' + css(s.color) + '">' + pad2(i + 1) + '</i>' + (s.t.short || s.t.title);
+    b.innerHTML = '<i style="background:' + css(s.color) + '">' + pad2(i + 1) + '</i><span>' + (s.t.short || s.t.title) + '</span>';
     b.addEventListener('click', function () { go(i); });
     tagBox.appendChild(b); tags.push(b);
     var n = document.createElement('button'); n.type = 'button'; n.dataset.go = String(i);
@@ -474,14 +475,21 @@
     });
     if (!reduce) anim.forEach(function (f) { f(t); });
 
-    var w = stage.clientWidth, h = stage.clientHeight;
+    var w = stage.clientWidth, h = stage.clientHeight, tb = null, P = [];
+    if (titleEl && getComputedStyle(titleEl).opacity > 0.5) { var sr = stage.getBoundingClientRect(), qr = titleEl.getBoundingClientRect(); tb = { l: qr.left - sr.left - 4, t: qr.top - sr.top, r: qr.right - sr.left + 4, b: qr.bottom - sr.top + 4 }; }
     ST.forEach(function (s, i) {
       var top = { shelf: 3.9, board: 3.7, kiosk: 3.6 }[s.t.spot] || 3.2;
       v.set(s.p.x, top, s.p.z).project(cam);
       var tg = tags[i];
       if (v.z > 1) { tg.style.display = 'none'; return; }
-      tg.style.display = ''; tg.style.left = ((v.x + 1) / 2 * w) + 'px'; tg.style.top = ((1 - v.y) / 2 * h) + 'px';
+      tg.style.display = ''; var hw = (tg.offsetWidth || 120) / 2 + 6, tx = Math.max(hw, Math.min(w - hw, (v.x + 1) / 2 * w)), ty = (1 - v.y) / 2 * h;
+      /* 환영 상자에 살짝 걸리면 상자 아래로 조금 내림 */
+      if (tb && tx - hw < tb.r && tx + hw > tb.l && ty > tb.t && ty - (tg.offsetHeight || 34) < tb.b && ty - (tg.offsetHeight || 34) > tb.b - 60) ty = tb.b + (tg.offsetHeight || 34) + 4;
+      P.push({ tg: tg, x: tx, y: ty, hw: hw - 6, hh: tg.offsetHeight || 34 });
     });
+    /* 이름표끼리 겹치면 아래쪽 것을 조금 내림 */
+    P.sort(function (a, b) { return a.y - b.y; });
+    P.forEach(function (a, k) { for (var j = 0; j < k; j++) { var o = P[j]; if (Math.abs(a.x - o.x) < a.hw + o.hw + 4 && a.y - a.hh < o.y + 3 && a.y > o.y - o.hh) a.y = o.y + a.hh + 3; } a.tg.style.left = a.x + 'px'; a.tg.style.top = a.y + 'px'; });
     R.render(scene, cam);
   }
   requestAnimationFrame(frame);
