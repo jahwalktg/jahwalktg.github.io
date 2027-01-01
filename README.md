@@ -8,6 +8,7 @@
 - ⚠ 개수 글자는 tools.js로 자동이지만, **index.html 머리의 description·og:description과 `og.png` 부제(「자활 도구 N가지」)는 손으로** 고쳐야 함 — 도구를 더하면 같이 바꿀 것(2026-12-03, 카톡 미리보기에 「여섯 가지」가 남아 있던 일).
 - `tools.js` — **도구 목록. 새 도구는 여기에만 넣으면 카드·3D 사무실·번호 단추·개수 글자가 함께 바뀜**
 - `office3d.js` — 3D 사무실(three.js r128, cdnjs). WebGL이 안 되면 카드만 보임
+- `news.js` — **잠깐 쓰는 새 도구 알림**(2027-01-01~03-31, 「2027, 뭐가 달라지지?」): 알림 창 + 목록 위 한 줄. 사회복지 모음도 이 파일을 부름. 4월부터 저절로 안 뜨니 그 뒤 이 파일과 두 index.html의 script 줄을 지운다. 확인은 주소 끝 `?news`(사회복지 글은 `?news=welfare`).
 - `og.png` — 카카오톡·문자 등에 주소를 보낼 때 뜨는 미리보기 그림(1200×630, 3D 사무실 화면 + 굿균)
 - `img/*.webp` — 3D 굿균 그림(힉스필드 GPT Image 2.6으로 원래 굿균을 본떠 만듦, 2026-11-09): hello(인사)·walk(걷기)·tools·search·gukgicho·start·guide
 

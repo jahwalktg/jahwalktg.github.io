@@ -21,6 +21,7 @@
     'jahwal-office': '8번 뚝딱 한엑피 공방',
     'jahwal-wizard': '9번 문서 변신 마법사',
     'jahwal-photo': '10번 사진 손질방',
+    'jahwal-whatsnew': '2027, 뭐가 달라지지?',
     'phonephotopc': '폰 사진 바로 받기',
     'asis': '양식 그대로 작성·서명 받기',
     'asis-acc': '회계 양식 그대로',
