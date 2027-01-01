@@ -1,5 +1,6 @@
 /* 굿균의 자활 사무실 — 3D로 지은 사무실을 걸어 다니며 도구를 고르는 첫 화면.
    도구 목록은 tools.js(window.JAHWAL_TOOLS)에서 읽음: 들어온 순서대로 SLOTS 자리에 놓이고, spot 종류대로 물건을 지음.
+   mini: true 인 도구는 자리 대신 뒤쪽 벽의 작은 알림장으로(2027-01-01).
    WebGL이 안 되면 아무것도 하지 않음(아래 카드 목록이 그대로 보임). */
 (function () {
   var T = window.JAHWAL_TOOLS || [];
@@ -27,12 +28,16 @@
     { p: [-8.4, 7.6], f: [0.6, 1] },
     { p: [3.5, -7.5], f: [-0.5, 1] }
   ];
-  T = T.slice(0, SLOTS.length);
+  /* tools.js에서 mini: true 인 도구는 자리를 차지하지 않고 뒤쪽 벽에 작은 알림장으로 걸림(이름표는 작게, 아래 번호 단추 없음) */
+  var MINI_SLOTS = [{ p: [-4.4, -8.98], f: [0, 1] }];
+  var ALL = T, MINI = ALL.filter(function (t) { return t.mini; }).slice(0, MINI_SLOTS.length);
+  T = ALL.filter(function (t) { return !t.mini; }).slice(0, SLOTS.length);
   var HUB = [0, 0.9];   /* 굿균이 자리 사이를 오갈 때 거치는 사무실 가운데 */
-  var ST = T.map(function (t, i) {
-    var s = SLOTS[i], f = new THREE.Vector3(s.f[0], 0, s.f[1]).normalize();
-    return { t: t, p: new THREE.Vector3(s.p[0], 0, s.p[1]), f: f, side: new THREE.Vector3(-f.z, 0, f.x), color: new THREE.Color(t.color || '#1A6EFF').getHex() };
-  });
+  function station(t, s, mini) {
+    var f = new THREE.Vector3(s.f[0], 0, s.f[1]).normalize();
+    return { t: t, ci: ALL.indexOf(t), mini: !!mini, p: new THREE.Vector3(s.p[0], 0, s.p[1]), f: f, side: new THREE.Vector3(-f.z, 0, f.x), color: new THREE.Color(t.color || '#1A6EFF').getHex() };
+  }
+  var ST = T.map(function (t, i) { return station(t, SLOTS[i]); }).concat(MINI.map(function (t, i) { return station(t, MINI_SLOTS[i], true); }));
 
   var R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
   R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -267,12 +272,37 @@
       var gem = put(new THREE.OctahedronGeometry(0.32, 0), M(c, { roughness: 0.2, metalness: 0.2, flatShading: true }), 1.35, 2.9, 0.2, g);
       plant(-1.2, 0.3, 0.6, g);
       anim.push(function (s) { gem.rotation.y = s * 1.5; gem.position.y = 2.9 + Math.sin(s * 2) * 0.12; });
+    },
+    /* 벽에 거는 작은 알림장(mini 도구) — 제목의 쉼표 앞을 크게, 뒤를 그 아래 줄로 */
+    note: function (g, c, t) {
+      var parts = String(t.title || '').split(', '), big = parts[0], rest = parts.slice(1).join(', ');
+      var noteT = tex(512, 660, function (x, w, h) {
+        x.fillStyle = '#FBF5E8'; x.fillRect(0, 0, w, h);
+        x.fillStyle = css(c); x.fillRect(0, 0, w, 128);
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillStyle = '#fff'; x.font = 'bold 72px ' + FONT; x.fillText('알 림 장', w / 2, 68);
+        x.fillStyle = '#2B2A3A'; x.font = '900 150px ' + FONT; x.fillText(big, w / 2, 236, w - 40);
+        if (rest) { x.fillStyle = '#FFD24A'; x.fillRect(40, 330, w - 80, 30); x.fillStyle = '#2B2A3A'; x.font = 'bold 62px ' + FONT; x.fillText(rest, w / 2, 332, w - 50); }
+        [0, 1, 2].forEach(function (i) {
+          var y = 430 + i * 74;
+          x.strokeStyle = '#2B2A3A'; x.lineWidth = 7; x.strokeRect(60, y - 22, 44, 44);
+          if (i < 2) { x.strokeStyle = i ? '#0B7148' : css(c); x.lineWidth = 11; x.lineCap = 'round'; x.beginPath(); x.moveTo(66, y); x.lineTo(80, y + 16); x.lineTo(110, y - 24); x.stroke(); }
+          x.fillStyle = '#2B2A3A'; x.fillRect(136, y - 12, 300 - i * 40, 10); x.fillStyle = '#B9B4C6'; x.fillRect(136, y + 8, 210 - i * 30, 10);
+        });
+      });
+      var n = new THREE.Group(); n.position.set(0, 2.75, 0.03); n.rotation.z = -0.045; g.add(n);
+      box(1.38, 1.76, 0.04, 0x2B2A3A, 0, 0, 0, n);
+      put(new THREE.PlaneGeometry(1.3, 1.68), new THREE.MeshStandardMaterial({ map: noteT, roughness: 0.9 }), 0, 0, 0.025, n, true);
+      [-0.45, -0.15, 0.15, 0.45].forEach(function (x) { cyl(0.03, 0.03, 0.2, 0x2B2A3A, x, 0.86, 0.05, n, 10); });
+      var dot = put(new THREE.SphereGeometry(0.13, 20, 14), M(0xFFD24A, { emissive: 0xFFB800, emissiveIntensity: 0.35 }), 0.66, 0.86, 0.1, n);
+      anim.push(function (s) { dot.scale.setScalar(1 + Math.sin(s * 3) * 0.14); });
     }
   };
 
   var groups = [];
   ST.forEach(function (s, i) {
     var g = new THREE.Group(); g.position.copy(s.p); g.rotation.y = Math.atan2(s.f.x, s.f.z); g.userData.st = i; scene.add(g); groups.push(g);
+    if (s.mini) { SPOTS.note(g, s.color, s.t); return; }
     var ring = put(new THREE.RingGeometry(1.9, 2.15, 64), new THREE.MeshBasicMaterial({ color: s.color, transparent: true, opacity: 0.45, side: THREE.DoubleSide }), 0, 0.05, 0, g, true);
     ring.rotation.x = -Math.PI / 2; ring.userData.ring = true;
     (SPOTS[s.t.spot] || SPOTS.kiosk)(g, s.color, s.t);
@@ -306,13 +336,14 @@
   guide.position.set(HUB[0], 0, HUB[1]);
   var path = [], seg = null, endPic = 'hello';
   function hubPoint() { return new THREE.Vector3(HUB[0], 0, HUB[1]); }
-  function spotPoint(i) { var s = ST[i]; return s.p.clone().add(s.f.clone().multiplyScalar(1.6)).add(s.side.clone().multiplyScalar(2.4)); }
+  function spotPoint(i) { var s = ST[i]; return s.p.clone().add(s.f.clone().multiplyScalar(s.mini ? 0.9 : 1.6)).add(s.side.clone().multiplyScalar(s.mini ? 1.5 : 2.4)); }
   /* 길 찾기: 곧장 가되, 가는 길에 다른 자리(물건)가 막고 있으면 그 옆으로 비켜 가는 점을 하나씩 끼움 */
   var BLOCK = 2.1;
   function route(a, b, depth) {
     var ab = b.clone().sub(a), len = ab.length(); if (len < 0.01) return [b];
     var dir = ab.clone().divideScalar(len), worst = null;
     ST.forEach(function (s) {
+      if (s.mini) return;   /* 벽에 걸린 것은 길을 막지 않음 */
       var ap = s.p.clone().sub(a), u = ap.dot(dir);
       if (u <= 0.3 || u >= len - 0.3) return;
       var near = a.clone().add(dir.clone().multiplyScalar(u)), d = near.distanceTo(s.p);
@@ -344,10 +375,12 @@
   var titleEl = document.querySelector('.s-title');
   var tagBox = document.getElementById('tags'), tags = [], nav = document.getElementById('snav');
   ST.forEach(function (s, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'tag3';
-    b.innerHTML = '<i style="background:' + css(s.color) + '">' + pad2(i + 1) + '</i><span>' + (s.t.short || s.t.title) + '</span>';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tag3' + (s.mini ? ' mini' : '');
+    b.innerHTML = '<i style="background:' + css(s.color) + '">' + (s.mini ? '새' : pad2(i + 1)) + '</i><span>' + (s.t.short || s.t.title) + '</span>';
+    if (s.mini) b.setAttribute('aria-label', '새 도구: ' + s.t.title);
     b.addEventListener('click', function () { go(i); });
     tagBox.appendChild(b); tags.push(b);
+    if (s.mini) return;
     var n = document.createElement('button'); n.type = 'button'; n.dataset.go = String(i);
     n.textContent = pad2(i + 1) + ' ' + (s.t.navLabel || (s.t.short || s.t.title).split(' ')[0]);
     nav.appendChild(n);
@@ -362,6 +395,10 @@
   }
   function stationView(i) {
     var s = ST[i], n = narrow();
+    if (s.mini) {   /* 벽의 작은 알림장: 가까이에서 */
+      var lk = new THREE.Vector3(s.p.x, n ? 0.9 : 1.9, s.p.z); if (!n) lk.add(s.side.clone().multiplyScalar(-1.5));
+      return { pos: lk.clone().add(s.f.clone().multiplyScalar(n ? 8.5 : 7.2)).add(new THREE.Vector3(0, n ? 4.6 : 2.0, 0)), look: lk };
+    }
     var look = new THREE.Vector3(s.p.x, 1.5, s.p.z);
     if (!n) look.add(s.side.clone().multiplyScalar(-1.0)); else look.y = -0.6;   /* 넓은 화면: 설명 창이 오른쪽이라 물건·굿균을 왼쪽에 */
     var pos = look.clone().add(s.f.clone().multiplyScalar(n ? 10.5 : 9.4)).add(new THREE.Vector3(0, n ? 7 : 3.8, 0));
@@ -387,8 +424,8 @@
     flyTo(stationView(i));
     walkTo(spotPoint(i), ST[i].t.pic || 'hello');
     pbody.innerHTML = '';
-    if (cards[i]) {
-      var c = cards[i].cloneNode(true); c.classList.remove('dim'); pbody.appendChild(c);
+    if (cards[ST[i].ci]) {
+      var c = cards[ST[i].ci].cloneNode(true); c.classList.remove('dim'); pbody.appendChild(c);
       c.querySelectorAll('.copy').forEach(function (b) { b.addEventListener('click', function () { var orig = document.querySelector('#grid .copy[data-u="' + b.dataset.u + '"]'); if (orig) orig.click(); }); });
     }
     panel.classList.add('on'); panel.scrollTop = 0; stage.classList.add('focus');
@@ -478,7 +515,7 @@
     var w = stage.clientWidth, h = stage.clientHeight, tb = null, P = [];
     if (titleEl && getComputedStyle(titleEl).opacity > 0.5) { var sr = stage.getBoundingClientRect(), qr = titleEl.getBoundingClientRect(); tb = { l: qr.left - sr.left - 4, t: qr.top - sr.top, r: qr.right - sr.left + 4, b: qr.bottom - sr.top + 4 }; }
     ST.forEach(function (s, i) {
-      var top = { shelf: 3.9, board: 3.7, kiosk: 3.6 }[s.t.spot] || 3.2;
+      var top = s.mini ? 3.8 : ({ shelf: 3.9, board: 3.7, kiosk: 3.6 }[s.t.spot] || 3.2);
       v.set(s.p.x, top, s.p.z).project(cam);
       var tg = tags[i];
       if (v.z > 1) { tg.style.display = 'none'; return; }

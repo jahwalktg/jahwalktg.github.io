@@ -4,7 +4,8 @@
    2) spot(3D 사무실의 물건): desk 책상 · shelf 책장 · table 상담 탁자 · board 칠판 · counter 안내 데스크 · kiosk 세움 화면(새 도구 기본)
    3) pic: img/ 안의 굿균 그림 이름(없으면 hello). tags: work 매일 업무 · rule 지침·수급 · new 처음 · part 참여자
    4) navLabel: 3D 화면 아래 번호 단추에 쓸 짧은 이름(없으면 short의 첫 낱말)
-   5) 사무실 자리는 들어온 순서대로 자동 배치(최대 11개). 순서를 바꾸면 자리도 바뀜. */
+   5) 사무실 자리는 들어온 순서대로 자동 배치(최대 11개). 순서를 바꾸면 자리도 바뀜.
+   6) mini: true 를 넣으면 자리를 차지하지 않고 뒤쪽 벽에 작은 알림장으로 걸림(카드는 그대로, 한 개까지). */
 window.JAHWAL_TOOLS = [
   {
     id: 'tools', title: '지역자활센터 업무 도구', short: '업무 도구', sub: '실무자 도구 모음', who: '실무자',
@@ -89,5 +90,14 @@ window.JAHWAL_TOOLS = [
     note: '앱 설치·로그인 없이 써요. 쓴 내용은 잠근 채 3·7·14일만 맡아 두었다가 지우고, 여는 열쇠는 만든 사람 브라우저에만 있어요. 기간 안에 꼭 내려받으세요. 회계 양식 그대로는 아무것도 맡아 두지 않고, 넣은 문서는 이 PC 밖으로 나가지 않아요.',
     links: [{ label: '작성·서명 받기', url: 'https://jahwalktg.github.io/asis/' }, { label: '회계 양식 그대로', url: 'https://jahwalktg.github.io/asis-acc/' }],
     tags: ['work'], color: '#A61E4D', pic: 'guide', spot: 'kiosk', navLabel: '양식'
+  },
+  {
+    /* mini: 3D 사무실에서는 자리 대신 뒤쪽 벽의 작은 알림장으로 걸림. 카드는 다른 도구와 똑같이 나옴 (2027-01-01 태균님) */
+    id: 'whatsnew', mini: true, title: '2027, 뭐가 달라지지?', short: '2027 달라지는 제도', sub: '복지 현장 알림장 — 올해 바뀌는 제도 찾기', who: '상담 · 사례관리 · 직원 교육',
+    desc: '올해 바뀌거나 새로 생기는 제도 350가지 가운데 자활센터와 참여자에게 해당하는 것부터 찾아봐요. 수급·차상위, 청년, 어르신, 한부모처럼 대상별로 고르고, 보낼 안내 문구를 복사하거나 안내지로 인쇄해요. 직원 회의·교육 때는 큰 화면으로 넘겨 봐요.',
+    feats: ['대상별로 찾기', '달마다 보기', '안내 문구 복사', '안내지·표 인쇄', '교육 화면', '책자 쪽 그림 그대로'],
+    note: '재정경제부 「2027년부터 이렇게 달라집니다」(2027년 상반기)의 글을 그대로 찾아 보여 줘요. AI가 지어내지 않아요. 신청 전에는 항목에 적힌 문의처에 꼭 확인해요.',
+    links: [{ label: '열어 보기', url: 'https://jahwalktg.github.io/jahwal-whatsnew/' }, { label: '자활센터가 먼저 볼 것', url: 'https://jahwalktg.github.io/jahwal-whatsnew/#a=jahwal&s=1' }],
+    tags: ['rule', 'part'], color: '#C8442B', pic: 'search', spot: 'note', navLabel: '2027'
   }
 ];
